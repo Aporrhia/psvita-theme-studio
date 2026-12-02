@@ -1,0 +1,19 @@
+# Third-party programs: not ours to publish (see README, "Music conversion")
+ATRACTool/
+bin/*.exe
+bin/*.dll
+
+# Python
+__pycache__/
+*.pyc
+
+# Things the app makes
+*.zip
+boot_splash.bin
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

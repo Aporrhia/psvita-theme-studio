@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vita Theme Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Vita Theme Studio</h1>
+  <span id="tplName" class="muted"></span>
+  <span class="grow"></span>
+  <button id="splashBtn" class="ghost">Boot picture</button>
+  <button id="newBtn" class="ghost" hidden>New theme</button>
+  <button id="openBtn" class="ghost" hidden>Open a theme folder</button>
+  <button id="saveBtn" class="primary" hidden>Save theme</button>
+</header>
+
+<section id="start" class="start">
+  <div class="row" style="gap:14px">
+    <button id="newStart" class="drop" style="flex:1">
+      <strong>Start a new theme</strong>
+      <span>Begins with one empty home page</span>
+    </button>
+    <button id="drop" class="drop" style="flex:1">
+      <strong>Edit an existing theme</strong>
+      <span>Drop a theme folder here, or click to choose one</span>
+    </button>
+  </div>
+  <ol class="steps">
+    <li><b>Make</b> wallpapers, icons, colors and music for the home and lock screens.</li>
+    <li><b>Save</b> the theme folder and copy it into <code>ux0:customtheme</code> on the Vita.</li>
+    <li><b>Install</b> it with Custom Themes Manager, then pick it in Settings, Themes &amp; Backgrounds.</li>
+  </ol>
+  <p class="muted">Separately, <b>Boot picture</b> (top right) makes the startup picture for the Custom Boot Splash plugin.</p>
+</section>
+
+<main id="editor" class="editor" hidden>
+  <aside class="side">
+    <figure class="screen">
+      <canvas id="screen" width="960" height="544" aria-label="Approximate preview of the Vita screen"></canvas>
+      <figcaption class="row" style="justify-content:space-between">
+        <span class="mode" id="view"><button type="button" data-view="home" aria-pressed="true">Home</button><button type="button" data-view="lock" aria-pressed="false">Lock screen</button></span>
+        <span class="muted">Approximate preview</span>
+      </figcaption>
+    </figure>
+    <form id="info" class="card" onsubmit="return false">
+      <h2>Theme details</h2>
+      <label>Name <input id="fTitle" maxlength="60"></label>
+      <div class="two">
+        <label>Author <input id="fAuthor" maxlength="60"></label>
+        <label>Version <input id="fVer" maxlength="5" placeholder="01.00"></label>
+      </div>
+      <label>Folder name <input id="fFolder" maxlength="40" spellcheck="false"><small class="muted">Letters, numbers, - and _ only</small></label>
+    </form>
+  </aside>
+
+  <section class="work">
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="home">Home pages</button>
+      <button role="tab" data-tab="lock">Lock screen</button>
+      <button role="tab" data-tab="icons">Icons</button>
+      <button role="tab" data-tab="colors">Top bar &amp; notices</button>
+      <button role="tab" data-tab="music">Music</button>
+      <button role="tab" data-tab="previews">Previews</button>
+    </nav>
+    <div id="panel"></div>
+  </section>
+</main>
+
+<section id="splash" class="start" hidden></section>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="picker" hidden>
+<input type="file" id="folderPicker" webkitdirectory hidden>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
